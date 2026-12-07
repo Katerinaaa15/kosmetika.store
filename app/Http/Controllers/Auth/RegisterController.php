@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
@@ -21,9 +20,9 @@ class RegisterController extends Controller
     | provide this functionality without requiring any additional code.
     |
     */
-
+// Izmanto RegistersUsers trait, kas nodrošina reģistrācijas funkcionalitāti. 
+// Ja ir administratora loma, tad pēc reģistrācijas novirza uz CMS, citus uz viņu pasūtījumiem
     use RegistersUsers;
-
     protected function redirectTo(){
         if(Auth::user()->isAdmin()){
             return route('home');
@@ -31,21 +30,18 @@ class RegisterController extends Controller
             return route('person.orders.index');
         };
     }
-
-    
-
     /**
-     * Create a new controller instance.
+     * Izveido jaunu kontroliera instanci.
      *
      * @return void
      */
     public function __construct()
     {
+// Reģistrācijas lapa pieejama tikai viesiem
         $this->middleware('guest');
     }
-
     /**
-     * Get a validator for an incoming registration request.
+     * Saņem ienākošo reģistrācijas pieprasījumu un validē to
      *
      * @param  array  $data
      * @return \Illuminate\Contracts\Validation\Validator
@@ -58,15 +54,15 @@ class RegisterController extends Controller
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ]);
     }
-
     /**
-     * Create a new user instance after a valid registration.
+     * Izveido jaunu lietotāju pēc veiksmīgas validācijas
      *
      * @param  array  $data
      * @return \App\Models\User
      */
     protected function create(array $data)
     {
+// Izveido jaunu lietotāju ar aizsargātu paroli (Hash::make) un saglabā to datubāzē
         return User::create([
             'name' => $data['name'],
             'email' => $data['email'],

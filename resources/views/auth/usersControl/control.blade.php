@@ -1,9 +1,10 @@
+{{-- Blade šablona fails, kas tiek izmantots lietotāju pārvaldības lapas attēlošanai administrācijas panelī.
+Tas paplašina galveno izkārtojuma failu un nosaka lapas nosaukumu. 
+Tiek parādīts lietotāju saraksts tabulas formātā, tostarp ID, vārds, e-pasts, reģistrācijas datums un statuss (aktīvs vai bloķēts).--}}
 @extends('layouts.app')
-
 @section('content')
 <div class="container">
     <h1>Lietotāju pārvaldība</h1>
-
     <table class="table table-striped">
         <thead>
             <tr>

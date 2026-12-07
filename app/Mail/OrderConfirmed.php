@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Mail;
 
 use Illuminate\Bus\Queueable;
@@ -9,43 +8,27 @@ use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 use App\Models\Order;
-
+// E-pasta klase, kas tiek izmantota, lai nosūtītu pasūtījuma apstiprinājuma e-pastu lietotājam
 class OrderConfirmed extends Mailable
 {
-    use Queueable, SerializesModels;
-
+    use Queueable, SerializesModels; // Nodrošina, ka e-pasta ziņojums var tikt ievietots rindā un serializēts
     /**
-     * Create a new message instance.
+     * Izveido jaunu e-pasta ziņojuma instanci
      */
     public $order;
-
+// Nodrošina, ka pasūtījuma dati ir pieejami e-pasta skatā
     public function __construct(Order $order)
     {
         $this->order = $order;
     }
-
+// Konfigurē e-pasta ziņojuma saturu un skatu, kas tiks izmantots, lai nosūtītu pasūtījuma apstiprinājuma e-pastu
     public function build()
     {
         return $this->subject('Pasūtījuma apstiprinājums')
                     ->view('emails.order_confirmed');
     }
-
     /**
-     * Get the message envelope.
-     
-    *public function envelope(): Envelope
-    *{
-     *   return new Envelope(
-      *      subject: 'Order Confirmed',
-       * );
-    *}
-
-    
-     * Get the message content definition.
-     */
-    
-    /**
-     * Get the attachments for the message.
+     * Sniedz e-pasta ziņojuma aploksnes informāciju, piemēram, tēmu un adresātu
      *
      * @return array<int, \Illuminate\Mail\Mailables\Attachment>
      */

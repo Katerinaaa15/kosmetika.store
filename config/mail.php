@@ -1,5 +1,4 @@
 <?php
-
 return [
 
     /*
@@ -13,7 +12,7 @@ return [
     | "mailers" array. Examples of each type of mailer are provided.
     |
     */
-
+// Noklusējuma pasta sūtītājs, kas nosaka, kurš pasta sūtītājs tiek izmantots, ja nav norādīts cits
     'default' => env('MAIL_MAILER', 'log'),
 
     /*
@@ -34,7 +33,7 @@ return [
     |            "failover", "roundrobin"
     |
     */
-
+// Definē pasta sūtītājus, kas nosaka, kā tiek nosūtīti e-pasta ziņojumi (piemēram, SMTP, Sendmail, Mailgun, SES, Postmark utt.)
     'mailers' => [
 
         'smtp' => [
@@ -109,7 +108,7 @@ return [
     | used globally for all emails that are sent by your application.
     |
     */
-
+// Globālais "No" adrese, kas nosaka, no kuras e-pasta adreses un nosaukuma tiek nosūtīti visi e-pasta ziņojumi
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
         'name' => env('MAIL_FROM_NAME', 'Example'),

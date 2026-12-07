@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Laravel'),
+    'name' => env('APP_NAME', 'Laravel'), // Lietotnes nosaukums
 
     /*
     |--------------------------------------------------------------------------
@@ -26,7 +26,7 @@ return [
     |
     */
 
-    'env' => env('APP_ENV', 'production'),
+    'env' => env('APP_ENV', 'production'), // Lietotnes vide (piemēram, "production", "local", "testing")
 
     /*
     |--------------------------------------------------------------------------
@@ -39,7 +39,7 @@ return [
     |
     */
 
-    'debug' => (bool) env('APP_DEBUG', false),
+    'debug' => (bool) env('APP_DEBUG', false), // Debug režīms (true/false), kas nosaka, vai detalizētas kļūdu ziņas tiek rādītas
 
     /*
     |--------------------------------------------------------------------------
@@ -52,7 +52,7 @@ return [
     |
     */
 
-    'url' => env('APP_URL', 'http://localhost'),
+    'url' => env('APP_URL', 'http://localhost'), // Lietotnes URL, kas tiek izmantots, lai ģenerētu pareizas saites Artisan komandu izpildes laikā
 
     /*
     |--------------------------------------------------------------------------
@@ -65,7 +65,7 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    'timezone' => 'UTC', // Lietotnes laika zona
 
     /*
     |--------------------------------------------------------------------------
@@ -78,10 +78,8 @@ return [
     |
     */
 
-    'locale' => 'lv',
-'fallback_locale' => 'en',
-
-
+    'locale' => 'lv', // Lietotnes noklusējuma lokalizācija (valoda), kas tiek izmantota Laravel tulkošanas / lokalizācijas metodēs
+'fallback_locale' => 'en', // Lietotnes rezerves lokalizācija (valoda), kas tiek izmantota, ja tulkojums nav pieejams noklusējuma lokalizācijā
 
     /*
     |--------------------------------------------------------------------------

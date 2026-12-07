@@ -1,5 +1,4 @@
 <?php
-
 use Monolog\Handler\NullHandler;
 use Monolog\Handler\StreamHandler;
 use Monolog\Handler\SyslogUdpHandler;
@@ -17,7 +16,7 @@ return [
     | the channels present in the list of "channels" configured below.
     |
     */
-
+// Noklusējuma žurnāla kanāls, kas nosaka, kurš žurnāla kanāls tiek izmantots, ja nav norādīts cits
     'default' => env('LOG_CHANNEL', 'stack'),
 
     /*
@@ -30,7 +29,7 @@ return [
     | your application ready for upcoming major versions of dependencies.
     |
     */
-
+// Deprecations log channel, kas nosaka, kā tiek reģistrēti brīdinājumi par novecojušām PHP un bibliotēkas funkcijām
     'deprecations' => [
         'channel' => env('LOG_DEPRECATIONS_CHANNEL', 'null'),
         'trace' => env('LOG_DEPRECATIONS_TRACE', false),
@@ -49,7 +48,7 @@ return [
     |                    "errorlog", "monolog", "custom", "stack"
     |
     */
-
+// Definē žurnāla kanālus, kas nosaka, kā tiek reģistrēti žurnāla ieraksti (piemēram, vienā failā, dienas failos, Slack, syslog utt.)
     'channels' => [
 
         'stack' => [

@@ -1,5 +1,4 @@
 <?php
-
 use Illuminate\Support\Str;
 
 return [
@@ -14,7 +13,7 @@ return [
     | specified when running a cache operation inside the application.
     |
     */
-
+// Noklusējuma kešatmiņas glabātājs, kas nosaka, kurš kešatmiņas glabātājs tiek izmantots, ja nav norādīts cits
     'default' => env('CACHE_STORE', 'database'),
 
     /*
@@ -30,14 +29,12 @@ return [
     |                    "redis", "dynamodb", "octane", "null"
     |
     */
-
+// Definē kešatmiņas glabātājus, kas nosaka, kā tiek glabāta kešatmiņa (piemēram, datu bāzē, failos, Redis utt.)
     'stores' => [
-
         'array' => [
             'driver' => 'array',
             'serialize' => false,
         ],
-
         'database' => [
             'driver' => 'database',
             'connection' => env('DB_CACHE_CONNECTION'),
@@ -45,13 +42,11 @@ return [
             'lock_connection' => env('DB_CACHE_LOCK_CONNECTION'),
             'lock_table' => env('DB_CACHE_LOCK_TABLE'),
         ],
-
         'file' => [
             'driver' => 'file',
             'path' => storage_path('framework/cache/data'),
             'lock_path' => storage_path('framework/cache/data'),
         ],
-
         'memcached' => [
             'driver' => 'memcached',
             'persistent_id' => env('MEMCACHED_PERSISTENT_ID'),

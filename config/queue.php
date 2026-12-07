@@ -1,5 +1,4 @@
 <?php
-
 return [
 
     /*
@@ -12,7 +11,7 @@ return [
     | syntax for each. The default queue connection is defined below.
     |
     */
-
+// Noklusējuma rindu savienojums, kas nosaka, kurš rindu savienojums tiek izmantots, ja nav norādīts cits
     'default' => env('QUEUE_CONNECTION', 'database'),
 
     /*
@@ -27,7 +26,7 @@ return [
     | Drivers: "sync", "database", "beanstalkd", "sqs", "redis", "null"
     |
     */
-
+// Definē rindu savienojumus, kas nosaka, kā tiek apstrādātas rindas (piemēram, sinhroni, datu bāzē, Beanstalkd, SQS, Redis utt.)
     'connections' => [
 
         'sync' => [
@@ -84,7 +83,7 @@ return [
     | connection and table which has been defined by your application.
     |
     */
-
+// Definē darba partiju glabāšanu, kas nosaka, kurā datu bāzē un tabulā tiek glabāta informācija par darba partijām
     'batching' => [
         'database' => env('DB_CONNECTION', 'sqlite'),
         'table' => 'job_batches',
@@ -102,7 +101,7 @@ return [
     | Supported drivers: "database-uuids", "dynamodb", "file", "null"
     |
     */
-
+// Definē neizdevušos rindu darbus, kas nosaka, kā tiek reģistrēti neizdevušies rindu darbi (piemēram, datu bāzē ar UUID, DynamoDB, failā vai null)
     'failed' => [
         'driver' => env('QUEUE_FAILED_DRIVER', 'database-uuids'),
         'database' => env('DB_CONNECTION', 'sqlite'),

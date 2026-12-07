@@ -12,7 +12,7 @@ return [
     | as required, but they're a perfect start for most applications.
     |
     */
-
+// Noklusējuma autentifikācijas iestatījumi, kas nosaka, kurš "guard" un "broker" tiek izmantots lietotāju autentifikācijai un paroļu atiestatīšanai
     'defaults' => [
         'guard' => env('AUTH_GUARD', 'web'),
         'passwords' => env('AUTH_PASSWORD_BROKER', 'users'),
@@ -34,7 +34,7 @@ return [
     | Supported: "session"
     |
     */
-
+// Definē autentifikācijas "guards", kas nosaka, kā lietotāji tiek autentificēti (piemēram, izmantojot sesijas)
     'guards' => [
         'web' => [
             'driver' => 'session',
@@ -58,7 +58,7 @@ return [
     | Supported: "database", "eloquent"
     |
     */
-
+// Definē lietotāju "providers", kas nosaka, kā lietotāji tiek izgūti no datu bāzes (piemēram, izmantojot Eloquent modeli)
     'providers' => [
         'users' => [
             'driver' => 'eloquent',
@@ -89,7 +89,7 @@ return [
     | quickly generating a very large amount of password reset tokens.
     |
     */
-
+// Paroļu atiestatīšanas iestatījumi, kas nosaka, kā darbojas paroļu atiestatīšanas funkcionalitāte, tostarp tabula tokenu glabāšanai un lietotāju izgūšana
     'passwords' => [
         'users' => [
             'provider' => 'users',
@@ -109,6 +109,7 @@ return [
     | confirmation screen. By default, the timeout lasts for three hours.
     |
     */
+// Paroles apstiprināšanas laika ierobežojums, kas nosaka, cik ilgi parole tiek uzskatīta par derīgu pirms lietotājam jāievada parole vēlreiz
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
 

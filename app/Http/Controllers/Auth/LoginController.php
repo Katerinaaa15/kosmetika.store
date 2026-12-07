@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
@@ -9,7 +8,7 @@ use Illuminate\Support\Facades\Auth;
 class LoginController extends Controller
 {
     use AuthenticatesUsers;
-
+// Pēc pieslēgšanās novirza pēc lietotāja lomas: administratoru uz CMS, citus uz viņu pasūtījumiem
     protected function redirectTo()
 {
     if (Auth::user()->isAdmin()) {
@@ -17,27 +16,21 @@ class LoginController extends Controller
     } else {
         return route('person.orders.index');
     }
-}
-
-protected function credentials(\Illuminate\Http\Request $request)
+}// Papildus nosacījums pieslēgšanās datiem: bloķēti lietotāji (banned_at nav NULL) nevar pieslēgties
+    protected function credentials(\Illuminate\Http\Request $request)
 {
     return array_merge($request->only($this->username(), 'password'), [
         'banned_at' => null, 
     ]);
 }
-
-
-
-
-   
-
     /**
-     * Create a new controller instance.
+     * Izveido jaunu kontroliera instanci
      *
      * @return void
      */
     public function __construct()
     {
+// Pieslēgšanās lapa pieejama tikai viesiem; atteikšanās tikai autorizētiem lietotājiem
         $this->middleware('guest')->except('logout');
         
     }
