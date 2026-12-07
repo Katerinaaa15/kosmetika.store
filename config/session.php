@@ -1,5 +1,4 @@
 <?php
-
 use Illuminate\Support\Str;
 
 return [
@@ -17,7 +16,7 @@ return [
     |            "memcached", "redis", "dynamodb", "array"
     |
     */
-
+// Noklusējuma sesijas draiveris, kas nosaka, kurš sesijas draiveris tiek izmantots, ja nav norādīts cits
     'driver' => env('SESSION_DRIVER', 'database'),
 
     /*
@@ -31,7 +30,7 @@ return [
     | indicate that via the expire_on_close configuration option.
     |
     */
-
+// Sesijas dzīvotspēja, kas nosaka, cik minūtes sesija var būt neaktivā pirms beigām
     'lifetime' => (int) env('SESSION_LIFETIME', 120),
 
     'expire_on_close' => env('SESSION_EXPIRE_ON_CLOSE', false),
@@ -46,7 +45,7 @@ return [
     | automatically by Laravel and you may use the session like normal.
     |
     */
-
+// Sesijas šifrēšana, kas nosaka, vai sesijas dati tiek šifrēti pirms glabāšanas
     'encrypt' => env('SESSION_ENCRYPT', false),
 
     /*
@@ -59,7 +58,7 @@ return [
     | are free to provide another location where they should be stored.
     |
     */
-
+// Sesijas failu atrašanās vieta, kas nosaka, kur tiek glabāti sesijas faili, ja tiek izmantots "file" sesijas draiveris
     'files' => storage_path('framework/sessions'),
 
     /*
@@ -72,7 +71,7 @@ return [
     | correspond to a connection in your database configuration options.
     |
     */
-
+// Sesijas datu bāzes savienojums, kas nosaka, kurš datu bāzes savienojums tiek izmantots, ja tiek izmantots "database" vai "redis" sesijas draiveris
     'connection' => env('SESSION_CONNECTION'),
 
     /*
@@ -85,7 +84,7 @@ return [
     | for you; however, you're welcome to change this to another table.
     |
     */
-
+// Sesijas datu bāzes tabula, kas nosaka, kurā tabulā tiek glabātas sesijas, ja tiek izmantots "database" sesijas draiveris
     'table' => env('SESSION_TABLE', 'sessions'),
 
     /*
@@ -100,7 +99,7 @@ return [
     | Affects: "apc", "dynamodb", "memcached", "redis"
     |
     */
-
+// Sesijas kešatmiņas glabātājs, kas nosaka, kurš kešatmiņas glabātājs tiek izmantots, ja tiek izmantots kāds no kešatmiņas draiveriem
     'store' => env('SESSION_STORE'),
 
     /*
@@ -113,7 +112,7 @@ return [
     | happen on a given request. By default, the odds are 2 out of 100.
     |
     */
-
+// Sesijas tīrīšanas loterija, kas nosaka, cik bieži tiek iztīrītas vecās sesijas no glabāšanas vietas. Pēc noklusējuma iespēja ir 2 no 100.
     'lottery' => [2, 100],
 
     /*
@@ -126,7 +125,7 @@ return [
     | since doing so does not grant a meaningful security improvement.
     |
     */
-
+// Sesijas sīkfaila nosaukums, kas nosaka, kāds ir sesijas sīkfaila nosaukums, ko izveido sistēma
     'cookie' => env(
         'SESSION_COOKIE',
         Str::slug(env('APP_NAME', 'laravel'), '_').'_session'
@@ -142,7 +141,7 @@ return [
     | your application, but you're free to change this when necessary.
     |
     */
-
+// Sesijas sīkfaila ceļš, kas nosaka, kurā ceļā sesijas sīkfails tiek uzskatīts par pieejamu. Pēc noklusējuma tas ir lietotnes saknes ceļš, bet to var mainīt pēc nepieciešamības
     'path' => env('SESSION_PATH', '/'),
 
     /*
@@ -155,7 +154,7 @@ return [
     | domain and all subdomains. Typically, this shouldn't be changed.
     |
     */
-
+// Sesijas sīkfaila domēns, kas nosaka, kurā domēnā un apakšdomēnos sesijas sīkfails ir pieejams. Pēc noklusējuma tas ir saknes domēns un visi apakšdomēni. Parasti to nevajadzētu mainīt
     'domain' => env('SESSION_DOMAIN'),
 
     /*
@@ -168,7 +167,7 @@ return [
     | the cookie from being sent to you when it can't be done securely.
     |
     */
-
+// Sesijas sīkfaila drošība, kas nosaka, vai sesijas sīkfails tiek nosūtīts tikai tad, ja pārlūkprogramma izmanto HTTPS savienojumu
     'secure' => env('SESSION_SECURE_COOKIE'),
 
     /*

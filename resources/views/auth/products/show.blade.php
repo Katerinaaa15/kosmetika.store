@@ -1,3 +1,7 @@
+{{-- Blade šablona fails, kas tiek izmantots produkta detaļu attēlošanai. 
+Tas paplašina galveno izkārtojuma failu un nosaka lapas nosaukumu. Tiek parādīti produkta lauki tabulas formātā, 
+tostarp ID, kods, nosaukums, apraksts, attēls, cena, kategorija un etiķetes. Attēls tiek ielādēts no krātuves, un tiek izmantota Bootstrap klase, 
+lai nodrošinātu attēla pareizu izmēru. --}}
 @extends('layouts.app')
 @section('content')
 <div class="container mt-5">
@@ -11,7 +15,7 @@
         <tr><td>Attēls</td><td><img src="{{ Storage::url($product->image) }}" height="240px"></td></tr>
         <tr><td>Cena</td><td>{{ $product->price }} €</td></tr>
         <tr><td>Kategorija</td><td>{{ $product->category->name }}</td></tr>
-        <tr><td>Uzlīmes</td>
+        <tr><td>Etiķetes</td>
             <td>
                 @if($product->isNew())
             <span class="badge bg-success me-1">Jaunums</span>

@@ -1,23 +1,22 @@
 <?php
-
 namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
-
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\User>
+ * @extends \Illuminate\Database\Eloquent\Factories.Factory<\App\Models\User>
  */
+// Lietotāja fabriks, kas nodrošina noklusējuma atribūtus jaunu lietotāju izveidei
 class UserFactory extends Factory
 {
     /**
-     * The current password being used by the factory.
+     * Password atribūts tiek izmantots, lai saglabātu iepriekšējās paroles hash vērtību, 
+     * lai izvairītos no atkārtotas paroles hashēšanas katru reizi, kad tiek izveidots jauns lietotājs
      */
     protected static ?string $password;
-
     /**
-     * Define the model's default state.
+     * Definē noklusējuma lietotāja atribūtus.
      *
      * @return array<string, mixed>
      */
@@ -31,9 +30,8 @@ class UserFactory extends Factory
             'remember_token' => Str::random(10),
         ];
     }
-
     /**
-     * Indicate that the model's email address should be unverified.
+     * Uzrāda, ka lietotāja e-pasts nav verificēts.
      */
     public function unverified(): static
     {

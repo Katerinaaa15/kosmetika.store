@@ -1,5 +1,4 @@
 <?php
-
 use Illuminate\Support\Str;
 
 return [
@@ -15,7 +14,7 @@ return [
     | is explicitly specified when you execute a query / statement.
     |
     */
-
+// Noklusējuma datu bāzes savienojums, kas nosaka, kurš datu bāzes savienojums tiek izmantots, ja nav norādīts cits
     'default' => env('DB_CONNECTION', 'sqlite'),
 
     /*
@@ -28,7 +27,7 @@ return [
     | is supported by Laravel. You're free to add / remove connections.
     |
     */
-
+// Datu bāzes savienojumi, kas nosaka, kā tiek izveidots savienojums ar dažādām datu bāzēm
     'connections' => [
 
         'sqlite' => [
@@ -124,7 +123,7 @@ return [
     | the migrations on disk haven't actually been run on the database.
     |
     */
-
+// Migrāciju reģistra tabula, kas nosaka, kurā tabulā tiek glabāta informācija par jau izpildītajām migrācijām
     'migrations' => [
         'table' => 'migrations',
         'update_date_on_publish' => true,
@@ -140,7 +139,7 @@ return [
     | such as Memcached. You may define your connection settings here.
     |
     */
-
+// Redis datu bāzes, kas nosaka, kā tiek izveidots savienojums ar Redis datu bāzi
     'redis' => [
 
         'client' => env('REDIS_CLIENT', 'phpredis'),

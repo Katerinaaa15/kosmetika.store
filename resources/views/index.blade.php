@@ -1,14 +1,12 @@
 @extends('master')
-
 @section('title', 'Galvenā')
-
 @section('content')
+{{-- Sākumlapas skats --}}
 <form method="get" action="{{ route('index') }}"
       class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
-  
-  
   <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center">
     <div class="me-md-3 mb-2 mb-md-0">
+{{-- Produktu filtri --}}
       <label for="price_from" class="form-label mb-0">{{ __('Cena no:') }}</label>
       <input type="number" step="0.01" id="price_from" name="price_from"
              class="form-control @error('price_from') is-invalid @enderror"
@@ -30,7 +28,6 @@
     </div>
   </div>
 
-  
   <div class="d-flex flex-wrap align-items-center">
     <div class="form-check me-3">
       <input class="form-check-input" type="checkbox" id="filter_hit"
@@ -49,7 +46,6 @@
     </div>
   </div>
 
-  
   <div class="d-flex align-items-center">
     <button type="submit" class="btn btn-pink me-2">
       {{ __('Filtrēt') }}
@@ -59,8 +55,7 @@
     </a>
   </div>
 </form>
-
-
+{{-- Produktu kārtītes --}}
 <div class="container mt-4">
   <div class="row row-cols-1 row-cols-md-3 g-4">
     @forelse($products as $product)
@@ -74,7 +69,6 @@
     @endforelse
   </div>
 </div>
-
 
 <div class="d-flex justify-content-center my-4">
   {{ $products->withQueryString()->links('pagination::bootstrap-5') }}

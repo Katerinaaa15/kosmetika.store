@@ -1,5 +1,4 @@
 <?php
-
 return [
 
     /*
@@ -12,7 +11,7 @@ return [
     | based disks are available to your application for file storage.
     |
     */
-
+// Noklusējuma failu sistēmas disks, kas nosaka, kurš failu sistēmas disks tiek izmantots, ja nav norādīts cits
     'default' => env('FILESYSTEM_DISK', 'local'),
 
     /*
@@ -27,7 +26,7 @@ return [
     | Supported drivers: "local", "ftp", "sftp", "s3"
     |
     */
-
+// Definē failu sistēmas diskus, kas nosaka, kā tiek glabāti faili (piemēram, lokāli, FTP, SFTP, S3 utt.)
     'disks' => [
 
         'local' => [
@@ -72,7 +71,7 @@ return [
     | the locations of the links and the values should be their targets.
     |
     */
-
+// Definē simboliskās saites, kas nosaka, kuras simboliskās saites tiks izveidotas, kad tiek izpildīta `storage:link` Artisan komanda
     'links' => [
         public_path('storage') => storage_path('app/public'),
     ],

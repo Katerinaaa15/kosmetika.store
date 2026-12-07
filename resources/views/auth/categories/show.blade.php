@@ -1,9 +1,10 @@
+{{-- Blade šablona fails, kas tiek izmantots kategorijas detaļu attēlošanai. 
+Tas paplašina galveno izkārtojuma failu un nosaka lapas nosaukumu. Tiek parādīti kategorijas lauki tabulas formātā, tostarp ID, kods, nosaukums, apraksts, attēls un produktu skaits. 
+Attēls tiek ielādēts no krātuves, un tiek izmantota Bootstrap klase, lai nodrošinātu attēla pareizu izmēru. --}}
 @extends('layouts.app')
-
 @section('content')
 <div class="container mt-5">
     <h1 class="mb-4">Kategorija:</h1>
-
     <table class="table table-bordered">
         <thead class="table-light">
             <tr>
@@ -34,13 +35,9 @@
             </tr>
             <tr>
                 <td>Produktu skaits</td>
-                <td>{{$category->products->count()}}</td>
+                <td>{{$category->products->count()}}</td> {{--Skaita saistīto produktu skaitu kategorijā, izmantojot Eloquent attiecību --}}
             </tr>
         </tbody>
     </table>
 </div>
-
-
-
-
 @endsection

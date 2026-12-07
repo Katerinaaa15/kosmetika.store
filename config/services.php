@@ -1,5 +1,4 @@
 <?php
-
 return [
 
     /*
@@ -13,7 +12,7 @@ return [
     | a conventional file to locate the various service credentials.
     |
     */
-
+// Šis fails ir paredzēts trešo pušu pakalpojumu akreditācijas datu glabāšanai. Šis fails nodrošina standarta vietu šāda veida informācijai, ļaujot pakotnēm atrast dažādu pakalpojumu akreditācijas datus.
     'postmark' => [
         'token' => env('POSTMARK_TOKEN'),
     ],

@@ -1,7 +1,17 @@
+{{-- Blade šablona fails, kas tiek izmantots produktu saraksta attēlošanai lietotāja konta sadaļā.---}}
 @extends('layouts.app')
 @section('content')
-
 <div class="container mt-5">
+    @if (session('success'))
+        <div class="alert alert-success"> 
+            {{ session('success') }} 
+        </div> 
+    @endif
+    @if (session('error')) 
+        <div class="alert alert-danger"> 
+            {{ session('error') }} 
+        </div> 
+    @endif
     <h2>Produkti</h2>
     <table class="table table-striped">
         <thead>
