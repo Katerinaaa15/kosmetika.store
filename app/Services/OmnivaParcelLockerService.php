@@ -41,7 +41,7 @@ class OmnivaParcelLockerService
             return $lockers;
         } catch (\Throwable $e) {
             Log::error('Omniva JSON fetch error: ' . $e->getMessage());
-// Ja Omniva nav pieejama, izmantojam pēdējo veiksmīgi saņemto sarakstu
+// Ja Omniva nav pieejama, izmanto pēdējo veiksmīgi saņemto sarakstu
             if (Cache::has(self::CACHE_KEY)) {
                 return Cache::get(self::CACHE_KEY);
             }
@@ -139,7 +139,7 @@ class OmnivaParcelLockerService
      */
     protected function resolveCity(array $location): string
     {
-        foreach (['A3_NAME', 'A2_NAME', 'A1_NAME'] as $key) {//
+        foreach (['A3_NAME', 'A2_NAME', 'A1_NAME'] as $key) {
             $value = trim($location[$key] ?? '');
             if ($value !== '') {
                 return $value;

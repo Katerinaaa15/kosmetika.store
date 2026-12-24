@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
      {{-- CSRF žetons AJAX pieprasījumiem --}}
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ config('app.name', 'Laravel') }}</title>
+    <title>{{ __('Kosmētiskā laboratorija') }}</title>
     <link rel="dns-prefetch" href="//fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=Nunito" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
@@ -18,7 +18,7 @@
         <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm">
             <div class="container">
                 <a class="navbar-brand" href="{{ url('/') }}">
-                    <i class="bi bi-house-fill me-2"></i> Kosmētiskā laboratorija
+                    <i class="bi bi-house-fill me-2"></i> {{ __('Kosmētiskā laboratorija') }}
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                     data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
@@ -30,16 +30,16 @@
 {{-- Administratora navigācija: redzama tikai lietotājiem ar administratora tiesībām --}}
                         @admin
                         <li class="nav-item">
-                            <a class="nav-link text-dark" href="{{ route('admin.categories.index') }}">Kategorijas</a>
+                            <a class="nav-link text-dark" href="{{ route('admin.categories.index') }}">{{ __('Kategorijas') }}</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" href="{{ route('admin.products.index') }}">Produkti</a>
+                            <a class="nav-link text-dark" href="{{ route('admin.products.index') }}">{{ __('Produkti') }}</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" href="{{ route('home') }}">Pasūtījumi</a>
+                            <a class="nav-link text-dark" href="{{ route('home') }}">{{ __('Pasūtījumi') }}</a>
                         </li>
                         <li class="nav-item">
-    <a class="nav-link text-dark" href="{{ route('admin.users.control') }}">Lietotāju pārvldība</a>
+    <a class="nav-link text-dark" href="{{ route('admin.users.control') }}">{{ __('Lietotāju pārvldība') }}</a>
 </li>
  @endadmin
  </ul>
@@ -49,12 +49,12 @@
                         @guest
                             @if (Route::has('login'))
                                 <li class="nav-item">
-                                    <a class="nav-link" href="{{ route('login') }}">{{ 'Ieiet' }}</a>
+                                    <a class="nav-link" href="{{ route('login') }}">{{ __('Ieiet') }}</a>
                                 </li>
                             @endif
                             @if (Route::has('register'))
                                 <li class="nav-item">
-                                    <a class="nav-link" href="{{ route('register') }}">{{ __('Registēties') }}</a>
+                                    <a class="nav-link" href="{{ route('register') }}">{{ __('Registrēties') }}</a>
                                 </li>
                             @endif
 {{-- Autorizētam lietotājam: vārds ar izlogošanās izvēlni --}}
@@ -62,7 +62,7 @@
                             <li class="nav-item dropdown">
                                 <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button"
                                     data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
-                                    @admin<strong>Administrators</strong> @endadmin
+                                    @admin<strong>{{ __('Administrators') }}</strong> @endadmin
                                     {{ Auth::user()->name }}
                                 </a>
                                 <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
@@ -70,7 +70,7 @@
                                     <a class="dropdown-item" href="{{ route('logout') }}"
                                         onclick="event.preventDefault();
                                                      document.getElementById('logout-form').submit();">
-                                        Iziet
+                                        {{ __('Iziet') }}
                                     </a>
                                     <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
                                         @csrf

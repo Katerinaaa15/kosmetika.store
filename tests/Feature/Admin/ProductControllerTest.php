@@ -96,7 +96,7 @@ class ProductControllerTest extends TestCase
         Storage::fake('public');
         $admin = $this->createAdmin();
         $category = $this->createCategory();
-        $image = UploadedFile::fake()->image('product.jpg');
+        $image = UploadedFile::fake()->image('product.png');
         $response = $this->actingAs($admin)
             ->post(route('admin.products.store'), [
                 'code' => 'serum',
@@ -215,12 +215,12 @@ class ProductControllerTest extends TestCase
         $admin = $this->createAdmin();
         $category = $this->createCategory();
         $product = $this->createProduct($category);
-        $oldImage = UploadedFile::fake()->image('old.jpg');
+        $oldImage = UploadedFile::fake()->image('old.png');
         $oldImagePath = $oldImage->store('products', 'public');
         $product->image = $oldImagePath;
         $product->save();
         Storage::disk('public')->assertExists($oldImagePath);
-        $newImage = UploadedFile::fake()->image('new.jpg');
+        $newImage = UploadedFile::fake()->image('new.png');
         $response = $this->actingAs($admin)
             ->put(route('admin.products.update', $product), [
                 'code' => $product->code,

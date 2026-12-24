@@ -2,6 +2,7 @@
 namespace Tests\Unit\Http\Requests;
 use App\Http\Requests\CategoryRequest;
 use App\Models\Category;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Validator;
 use Mockery;
 use Tests\TestCase;
@@ -10,6 +11,9 @@ use Tests\TestCase;
  */
 class CategoryRequestTest extends TestCase
 {
+    // Katra testa ieraksti tiek atcelti, lai tie neietekmētu citus testus
+    use RefreshDatabase;
+
     // Pieprasījums ir atļauts (piekļuvi ierobežo starpprogrammatūra, nevis šī klase)
     public function test_request_is_authorized(): void
     {
@@ -25,7 +29,6 @@ class CategoryRequestTest extends TestCase
             '/admin/categories',
             'POST'
         );
-
         // Maršruts tiek imitēts (mock), lai noteikumi zinātu, ka tiek veikta izveide (store)
         $route = Mockery::mock();
         $route->shouldReceive('named')

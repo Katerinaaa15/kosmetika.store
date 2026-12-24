@@ -1,6 +1,8 @@
 <?php
 namespace Tests\Feature;
+use App\Models\Category;
 use App\Models\Order;
+use App\Models\Product;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -234,5 +236,59 @@ class OrderControllerTest extends TestCase
         $order = $this->createOrder($user);
         $response = $this->get(route('person.orders.show', $order));
         $response->assertRedirect();
+    }
+    // Palīgfunkcija: izveido produktu, groza pasūtījumu ar to un apstiprina pasūtījumu (saglabā cenas kopiju)
+    private function createPlacedOrderWithProduct(User $user, float $price, int $count): array
+    {
+        $category = Category::create(['code' => 'kat-' . uniqid(), 'name' => 'Testa kategorija']);
+        $product = Product::create([
+            'category_id' => $category->id,
+            'code' => 'prod-' . uniqid(),
+            'name' => 'Testa produkts',
+            'description' => 'Apraksts',
+            'price' => $price,
+            'count' => 10,
+        ]);
+        $order = Order::create(['user_id' => $user->id]);
+        $order->products()->attach($product->id, ['count' => $count]);
+        $order->saveOrder('Test', '20000000', $user->email);
+        return [$order->fresh(), $product];
+    }
+    // Pēc apstiprināšanas pasūtījumā tiek saglabāts produkta nosaukums un cena
+    public function test_placing_order_saves_product_name_and_price(): void
+    {
+        $user = User::create(['name' => 'Test User', 'email' => 'user@example.com', 'password' => 'password']);
+        [$order, $product] = $this->createPlacedOrderWithProduct($user, 10, 2);
+        $item = $order->items->first();
+        $this->assertSame('Testa produkts', $item->product_name);
+        $this->assertEquals(10, $item->product_price);
+        $this->assertEquals(22, $order->getFullPrice()); // 2 x 10 + 2 piegāde
+    }
+    // Produkta cenas maiņa neietekmē jau veikta pasūtījuma cenas un summu
+    public function test_product_price_change_does_not_change_placed_order(): void
+    {
+        $user = User::create(['name' => 'Test User', 'email' => 'user@example.com', 'password' => 'password']);
+        [$order, $product] = $this->createPlacedOrderWithProduct($user, 10, 2);
+        $product->update(['price' => 50]);
+        $this->actingAs($user);
+        $response = $this->get(route('person.orders.show', $order));
+        $response->assertOk();
+        $response->assertSee('10 EUR');
+        $response->assertSee('22 EUR');
+        $response->assertDontSee('50 EUR');
+        $this->assertEquals(22, $order->fresh()->getFullPrice());
+    }
+    // Izdzēsts produkts pasūtījumā paliek ar nosaukumu un summā tiek ieskaitīts
+    public function test_deleted_product_stays_in_placed_order(): void
+    {
+        $user = User::create(['name' => 'Test User', 'email' => 'user@example.com', 'password' => 'password']);
+        [$order, $product] = $this->createPlacedOrderWithProduct($user, 10, 2);
+        $product->delete();
+        $this->actingAs($user);
+        $response = $this->get(route('person.orders.show', $order));
+        $response->assertOk();
+        $response->assertSee('Testa produkts');
+        $response->assertSee('22 EUR');
+        $this->assertEquals(22, $order->fresh()->getFullPrice());
     }
 }

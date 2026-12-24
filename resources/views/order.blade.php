@@ -1,20 +1,20 @@
 @extends('master')
-@section('title', 'Noformēt pasūtījumu')
+@section('title', __('Noformēt pasūtījumu'))
 @section('content')
 {{-- Pasūtījumu noformēšanas skats --}}
 <div style="max-width: 600px;">
-  <h1 class="text-center mb-4">Pasūtījuma noformēšana</h1>
+  <h1 class="text-center mb-4">{{ __('Pasūtījuma noformēšana') }}</h1>
   {{-- Summa --}}
 <div class="mb-4 text-center">
-    <h5>Summa apmaksai:</h5>
+    <h5>{{ __('Summa apmaksai:') }}</h5>
     <p>
-        Preces: {{ number_format($order->getFullPrice() - 2, 2) }} EUR
+        {{ __('Preces:') }} {{ number_format($order->getFullPrice() - 2, 2) }} EUR
     </p>
     <p>
-        Piegāde: 2.00 EUR
+        {{ __('Piegāde:') }} 2.00 EUR
     </p>
     <p>
-        Kopā ar piegādi:
+        {{ __('Kopā ar piegādi:') }}
     </p>
     <h4 class="text-success">
         {{ number_format($order->getFullPrice(), 2) }} EUR
@@ -24,28 +24,26 @@
   {{-- Maksājuma informācija --}}
   <div class="card mb-4">
     <div class="card-body">
-      <h5 class="card-title">Maksājums:</h5>
-      <p class="mb-2"><strong>Bankas pārskaitījums</strong></p>
+      <h5 class="card-title">{{ __('Maksājums:') }}</h5>
+      <p class="mb-2"><strong>{{ __('Bankas pārskaitījums') }}</strong></p>
       <p class="card-text mb-0">
-        Lūdzu apmaksājiet Jūsu pasūtījumu <strong>24 stundu laikā</strong>, veicot naudas pārskaitījumu
-        uz e-pastā norādītajiem rekvizītiem. Pēc maksājuma saņemšanas mēs sagatavosim Jūsu sūtījumu
-        un <strong>1 darba dienas laikā</strong> nosūtīsim to uz Jūsu izvēlēto pakomātu.
+        {!! __('payment_info') !!}
       </p>
     </div>
   </div>
 
-  <p class="text-center mb-3">Uzrakstiet Jūsu Vārdu un telefona numuru</p>
+  <p class="text-center mb-3">{{ __('Uzrakstiet Jūsu Vārdu un telefona numuru') }}</p>
   <form action="{{route('basket-confirm')}}" method="POST">
     @csrf
     {{-- Vārds --}}
     <div class="mb-3">
-      <label for="name" class="form-label">Vārds</label>
+      <label for="name" class="form-label">{{ __('Vārds') }}</label>
       <input 
         type="text" 
         name="name" 
         class="form-control @error('name') is-invalid @enderror" 
         id="name" 
-        placeholder="Jūsu vārds"
+        placeholder="{{ __('Jūsu vārds') }}"
         value="{{ old('name') }}"
       >
       @error('name')
@@ -54,13 +52,13 @@
     </div>
     {{-- Telefons --}}
     <div class="mb-4">
-      <label for="phone" class="form-label">Telefona numurs</label>
+      <label for="phone" class="form-label">{{ __('Telefona numurs') }}</label>
       <input 
         type="tel" 
         name="phone" 
         class="form-control @error('phone') is-invalid @enderror" 
         id="phone" 
-        placeholder="Jūsu tālruņa numurs"
+        placeholder="{{ __('Jūsu tālruņa numurs') }}"
         value="{{ old('phone') }}"
       >
       @error('phone')
@@ -70,13 +68,13 @@
     {{-- Email viesiem --}}
     @guest
       <div class="mb-4">
-        <label for="email" class="form-label">Email</label>
+        <label for="email" class="form-label">{{ __('Email') }}</label>
         <input 
           type="email" 
           name="email" 
           class="form-control @error('email') is-invalid @enderror" 
           id="email" 
-          placeholder="Jūsu epasta adrese"
+          placeholder="{{ __('Jūsu e-pasta adrese') }}"
           value="{{ old('email') }}"
         >
         @error('email')
@@ -87,7 +85,7 @@
     {{-- Omniva pakomāta pilsēta --}}
     <div class="mb-3">
       <label for="parcel_locker_city" class="form-label">
-        <strong>Omniva pakomāta pilsēta</strong>
+        <strong>{{ __('Omniva pakomāta pilsēta') }}</strong>
       </label>
       <select
         name="parcel_locker_city"
@@ -104,7 +102,7 @@
     {{-- Omniva pakomāts izvēlētajā pilsētā --}}
     <div class="mb-4">
       <label for="parcel_locker_name" class="form-label">
-        <strong>Omniva pakomāts</strong>
+        <strong>{{ __('Omniva pakomāts') }}</strong>
       </label>
       <select
         name="parcel_locker_name"
@@ -131,7 +129,7 @@
     @endif
 
     <div class="text-center">
-      <input type="submit" class="btn btn-success" value="Apstiprināt pasūtījumu">
+      <input type="submit" class="btn btn-success" value="{{ __('Apstiprināt pasūtījumu') }}">
     </div>
   </form>
 </div>

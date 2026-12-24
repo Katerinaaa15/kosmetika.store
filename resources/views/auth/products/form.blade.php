@@ -3,13 +3,13 @@
 Tiek izmantoti CSRF aizsardzības marķieri un HTTP metodes PUT vai POST atkarībā no darbības.--}}
 @extends('layouts.app')
 @isset($product)
-    @section('title', 'Rediģēt produktu ' . $product->name)
+    @section('title', __('Rediģēt produktu') . ' ' . $product->name)
 @else
-    @section('title', 'Pievienot produktu')
+    @section('title', __('Pievienot produktu'))
 @endisset
 @section('content')
 <div class="container mt-5">
-    <h1 class="mb-4">@isset($product) Rediģēt produktu <b>{{ $product->name }}</b> @else Pievienot produktu @endisset</h1>
+    <h1 class="mb-4">@isset($product) {{ __('Rediģēt produktu') }} <b>{{ $product->name }}</b> @else {{ __('Pievienot produktu') }} @endisset</h1>
     @if($errors->any())
         <div class="alert alert-danger">
             <ul class="mb-0">
@@ -30,53 +30,53 @@ Tiek izmantoti CSRF aizsardzības marķieri un HTTP metodes PUT vai POST atkarī
             @method('PUT')
         @endisset
         <div class="mb-3 row">
-            <label for="code" class="col-sm-2 col-form-label">Kods:</label>
+            <label for="code" class="col-sm-2 col-form-label">{{ __('Kods:') }}</label>
             <div class="col-sm-10">
                 @include('layouts.error', ['fieldName'=> 'code'])
                 <input id="code" type="text" name="code" class="form-control" value="{{ old('code', $product->code ?? '') }}" required>
             </div>
         </div>
         <div class="mb-3 row">
-            <label for="name" class="col-sm-2 col-form-label">Nosaukums:</label>
+            <label for="name" class="col-sm-2 col-form-label">{{ __('Nosaukums:') }}</label>
             <div class="col-sm-10">
                 @include('layouts.error', ['fieldName'=> 'name'])
                 <input id="name" type="text" name="name" class="form-control" value="{{ old('name', $product->name ?? '') }}" required>
             </div>
         </div>
         <div class="mb-3 row">
-            <label for="price" class="col-sm-2 col-form-label">Cena:</label>
+            <label for="price" class="col-sm-2 col-form-label">{{ __('Cena:') }}</label>
             <div class="col-sm-10">
                 @include('layouts.error', ['fieldName'=> 'price'])
                 <input id="price" type="number" step="0.01" name="price" class="form-control" value="{{ old('price', $product->price ?? '') }}" required>
             </div>
         </div>
         <div class="mb-3 row">
-            <label for="count" class="col-sm-2 col-form-label">Daudzums:</label>
+            <label for="count" class="col-sm-2 col-form-label">{{ __('Daudzums:') }}</label>
             <div class="col-sm-10">
                 @include('layouts.error', ['fieldName'=> 'count'])
                 <input id="count" type="number" step="0.01" name="count" class="form-control" value="{{ old('count', $product->count ?? '') }}" required>
             </div>
         </div>
         <div class="mb-3">
-            <label for="description" class="form-label">Apraksts:</label>
+            <label for="description" class="form-label">{{ __('Apraksts:') }}</label>
             @include('layouts.error', ['fieldName'=> 'description'])
             <textarea id="description" name="description" class="form-control" rows="4">{{ old('description', $product->description ?? '') }}</textarea>
         </div>
         <div class="mb-4 row align-items-center">
-            <label for="image" class="col-sm-2 col-form-label">Attēls:</label>
+            <label for="image" class="col-sm-2 col-form-label">{{ __('Attēls:') }}</label>
             <div class="col-sm-10">
                 <label class="btn btn-default btn-file">
-                    Pievienot<input type="file" style="display:none;" name="image" id="image">
+                    {{ __('Pievienot') }}<input type="file" style="display:none;" name="image" id="image">
                 </label>
                 @if(isset($product) && $product->image)
                     <div class="mt-2">
-                        <img src="{{ Storage::url($product->image) }}" alt="Esošais attēls" width="120">
+                        <img src="{{ Storage::url($product->image) }}" alt="{{ __('Esošais attēls') }}" width="120">
                     </div>
                 @endif
             </div>
         </div>
         <div class="mb-4 row">
-            <label for="category_id" class="col-sm-2 col-form-label">Kategorija:</label>
+            <label for="category_id" class="col-sm-2 col-form-label">{{ __('Kategorija:') }}</label>
             <div class="col-sm-10">
                 @include('layouts.error', ['fieldName'=> 'category_id'])
                 <select id="category_id" name="category_id" class="form-select">
@@ -89,7 +89,7 @@ Tiek izmantoti CSRF aizsardzības marķieri un HTTP metodes PUT vai POST atkarī
                 </select>
             </div>
         </div>
-        @foreach (['hit'=>'Hits','new'=>'Jauns','recommend'=>'Rekomendēts'] as $field => $label)
+        @foreach (['hit'=>__('Hits'),'new'=>__('Jauns'),'recommend'=>__('Rekomendēts')] as $field => $label)
             <div class="mb-3 row">
                 <div class="col-sm-2"></div>
                 <div class="col-sm-10 form-check">
@@ -101,7 +101,7 @@ Tiek izmantoti CSRF aizsardzības marķieri un HTTP metodes PUT vai POST atkarī
                 </div>
             </div>
         @endforeach
-        <button type="submit" class="btn btn-success">Saglabāt</button>
+        <button type="submit" class="btn btn-success">{{ __('Saglabāt') }}</button>
     </form>
 </div>
 @endsection

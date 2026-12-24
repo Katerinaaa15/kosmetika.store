@@ -5,28 +5,28 @@ lai nodrošinātu attēla pareizu izmēru. --}}
 @extends('layouts.app')
 @section('content')
 <div class="container mt-5">
-    <h1 class="mb-4">Produkts:</h1>
+    <h1 class="mb-4">{{ __('Produkts:') }}</h1>
     <table class="table table-bordered">
-        <tr><th>Lauks</th><th>Vērtība</th></tr>
+        <tr><th>{{ __('Lauks') }}</th><th>{{ __('Vērtība') }}</th></tr>
         <tr><td>ID</td><td>{{ $product->id }}</td></tr>
-        <tr><td>Kods</td><td>{{ $product->code }}</td></tr>
-        <tr><td>Nosaukums</td><td>{{ $product->name }}</td></tr>
-        <tr><td>Apraksts</td><td>{{ $product->description }}</td></tr>
-        <tr><td>Attēls</td><td><img src="{{ Storage::url($product->image) }}" height="240px"></td></tr>
-        <tr><td>Cena</td><td>{{ $product->price }} €</td></tr>
-        <tr><td>Kategorija</td><td>{{ $product->category->name }}</td></tr>
-        <tr><td>Etiķetes</td>
+        <tr><td>{{ __('Kods') }}</td><td>{{ $product->code }}</td></tr>
+        <tr><td>{{ __('Nosaukums') }}</td><td>{{ $product->name }}</td></tr>
+        <tr><td>{{ __('Apraksts') }}</td><td>{{ $product->description }}</td></tr>
+        <tr><td>{{ __('Attēls') }}</td><td><img src="{{ Storage::url($product->image) }}" height="240px"></td></tr>
+        <tr><td>{{ __('Cena') }}</td><td>{{ $product->price }} €</td></tr>
+        <tr><td>{{ __('Kategorija') }}</td><td>{{ $product->category->name }}</td></tr>
+        <tr><td>{{ __('Etiķetes') }}</td>
             <td>
                 @if($product->isNew())
-            <span class="badge bg-success me-1">Jaunums</span>
+            <span class="badge bg-success me-1">{{ __('Jaunums') }}</span>
           @endif
     
           @if($product->isRecommend())
-            <span class="badge bg-warning text-dark me-1">Rekomendēts</span>
+            <span class="badge bg-warning text-dark me-1">{{ __('Rekomendēts') }}</span>
           @endif
     
           @if($product->isHit())
-            <span class="badge bg-danger">Populārs</span>
+            <span class="badge bg-danger">{{ __('Populārs') }}</span>
           @endif</td></tr>
     </table>
 </div>

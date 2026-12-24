@@ -65,7 +65,7 @@ class CategoryControllerTest extends TestCase
     {
         Storage::fake('public');
         $admin = $this->createAdmin();
-        $image = UploadedFile::fake()->image('category.jpg');
+        $image = UploadedFile::fake()->image('category.png');
         $response = $this->actingAs($admin)
             ->post(route('admin.categories.store'), [
                 'code' => 'body',
@@ -139,7 +139,7 @@ class CategoryControllerTest extends TestCase
 {
     Storage::fake('public');
     $admin = $this->createAdmin();
-    $oldImage = UploadedFile::fake()->image('old-category.jpg');
+    $oldImage = UploadedFile::fake()->image('old-category.png');
     $oldImagePath = $oldImage->store('categories', 'public');
     $category = Category::create([
         'code' => 'face',
@@ -147,7 +147,7 @@ class CategoryControllerTest extends TestCase
         'description' => 'Produkti sejas kopšanai.',
         'image' => $oldImagePath,
     ]);
-    $newImage = UploadedFile::fake()->image('new-category.jpg');
+    $newImage = UploadedFile::fake()->image('new-category.png');
     $response = $this->actingAs($admin)
         ->put(route('admin.categories.update', $category), [
             'code' => 'face',

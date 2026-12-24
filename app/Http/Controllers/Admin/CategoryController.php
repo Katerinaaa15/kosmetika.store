@@ -32,7 +32,6 @@ class CategoryController extends Controller
             $path=$request->file('image')->store('categories','public');
             $params['image']=$path;
         }
-
         Category::create($params);
         return redirect()->route('admin.categories.index');
     }
@@ -57,7 +56,6 @@ class CategoryController extends Controller
             $path=$request->file('image')->store('categories','public');
             $params['image']=$path;
         }
-        
         $category->update($params);
         return redirect()->route('admin.categories.index');
     }

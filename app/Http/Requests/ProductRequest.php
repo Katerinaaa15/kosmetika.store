@@ -33,7 +33,7 @@ class ProductRequest extends FormRequest
         'count'       => 'required|numeric|min:0',
     ];
 
-// Ja pieprasījums ir saistīts ar produkta atjaunināšanu, pielāgo unikālo koda validāciju, lai izslēgtu pašreizējo produkta ID
+// Ja pieprasījums ir saistīts ar produkta atjaunināšanu, pielāgo unikālo koda validāciju, lai pievienotu vēl produkta ID parametru, ko unikalitātes pārbaude ignorēs (ja kods netika mainīts)
     if ($this->routeIs('admin.products.update')) {
         $rules['code'] = "required|min:3|max:255|unique:products,code,{$this->route('product')->id}";
     }

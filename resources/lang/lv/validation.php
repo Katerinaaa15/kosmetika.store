@@ -20,5 +20,7 @@ return [
         'password_confirmation' => 'paroles apstiprinājums',
         'parcel_locker_city' => 'pakomāta pilsēta',
         'parcel_locker_name' => 'pakomāts',
+        'description' => 'apraksts',
+        'code' => 'kods',
     ],
 ];
