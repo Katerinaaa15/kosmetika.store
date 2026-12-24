@@ -75,9 +75,7 @@ class BasketControllerTest extends TestCase
 // basketAdd(), atgriež 404, ja produkts neeksistē
     public function test_basket_add_returns_404_for_nonexistent_product(): void
     {
-        $response = $this->post(route('basket-add', 999999), [
-            'available_count' => 5,
-        ]);
+        $response = $this->post(route('basket-add', 999999));
         $response->assertNotFound();
     }
 // basketAdd() pievieno produktu esošajam pasūtījumam
@@ -86,9 +84,7 @@ class BasketControllerTest extends TestCase
         $order = Order::create();
         $product = $this->createProduct();
         $response = $this->withSession(['orderId' => $order->id])
-            ->post(route('basket-add', $product->id), [
-                'available_count' => 5,
-            ]);
+            ->post(route('basket-add', $product->id));
         $order->refresh();
         $this->assertTrue($order->products->contains($product->id));
         $this->assertEquals(1, $order->products->first()->pivot->count);
@@ -100,9 +96,7 @@ class BasketControllerTest extends TestCase
         $product = $this->createProduct();
         $order = $this->createOrderWithProduct($product, 1);
         $response = $this->withSession(['orderId' => $order->id])
-            ->post(route('basket-add', $product->id), [
-                'available_count' => 5,
-            ]);
+            ->post(route('basket-add', $product->id));
         $order->refresh();
         $this->assertEquals(2, $order->products()->where('product_id', $product->id)->first()->pivot->count);
         $response->assertRedirect(route('basket'));
@@ -113,9 +107,7 @@ class BasketControllerTest extends TestCase
         $user = User::factory()->create();
         $product = $this->createProduct();
         $this->actingAs($user)
-            ->post(route('basket-add', $product->id), [
-                'available_count' => 5,
-            ]);
+            ->post(route('basket-add', $product->id));
         $orderId = session('orderId');
         $order = Order::find($orderId);
         $this->assertEquals($user->id, $order->user_id);
@@ -123,17 +115,26 @@ class BasketControllerTest extends TestCase
 //  basketAdd() pārvirzā uz produkta lapu, ja produkta daudzuma pārsniedz pieejamo
     public function test_basket_add_redirects_to_product_page_with_error_when_requested_count_exceeds_available(): void
     {
-        $product = $this->createProduct();
+// Pieejamais daudzums (1) tiek ņemts no datubāzes
+        $product = $this->createProduct(['count' => 1]);
         $order = $this->createOrderWithProduct($product, 1);
         $response = $this->withSession(['orderId' => $order->id])
-            ->post(route('basket-add', $product->id), [
-                'available_count' => 1,
-            ]);
+            ->post(route('basket-add', $product->id));
         $response->assertRedirect(route('product', [
             $product->category->slug,
             $product->slug,
         ]));
         $response->assertSessionHasErrors('quantity');
+    }
+// basketAdd() ignorē no pieprasījuma nosūtīto available_count (tiek lietots products.count no datubāzes)
+    public function test_basket_add_ignores_available_count_from_request(): void
+    {
+        $product = $this->createProduct(['count' => 1]);
+        $order = $this->createOrderWithProduct($product, 1);
+        $response = $this->withSession(['orderId' => $order->id])
+            ->post(route('basket-add', $product->id), ['available_count' => 999]);
+        $response->assertSessionHasErrors('quantity');
+        $this->assertEquals(1, $order->products()->where('product_id', $product->id)->first()->pivot->count);
     }
      // basketRemove()
     public function test_basket_remove_redirects_to_basket_when_no_order_in_session(): void

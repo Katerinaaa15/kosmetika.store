@@ -33,7 +33,6 @@ public function store(ProductRequest $request)
     foreach (['hit','new','recommend'] as $field) {
         $data[$field] = $request->has($field) ? 1 : 0;
     }
-
     Product::create($data);
     return redirect()->route('admin.products.index');
 }
@@ -59,7 +58,6 @@ public function update(ProductRequest $request, Product $product)
     foreach (['hit','new','recommend'] as $field) {
         $data[$field] = $request->has($field) ? 1 : 0;
     }
-
     $product->update($data);
     return redirect()->route('admin.products.index');
 }

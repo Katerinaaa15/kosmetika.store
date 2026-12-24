@@ -56,13 +56,7 @@ class BasketController extends Controller
             $rules['email'] = 'required|email|max:255';
         }
 // Validē ienākošos datus ar noteikumiem un pielāgotajiem lauku nosaukumiem kļūdu paziņojumos
-        $validated = $request->validate($rules, [], [
-            'name' => 'vārds',
-            'phone' => 'telefona numurs',
-            'email' => 'e-pasts',
-            'parcel_locker_city' => 'pakomāta pilsēta',
-            'parcel_locker_name' => 'pakomāts',
-        ]);
+        $validated = $request->validate($rules, [], );
         $email = Auth::check() ? Auth::user()->email : $validated['email'];
 // Saņem pasūtījuma ID no sesijas. Ja tā nav, novirza uz sākumlapu
         $orderId = session('orderId');
@@ -115,8 +109,8 @@ class BasketController extends Controller
     public function basketAdd(Request $request, $productId)
     {
         $product = Product::findOrFail($productId);
-// Pārbauda, vai pieprasītā daudzums nepārsniedz noliktavas daudzumu
-        $availableCount = $request->input('available_count', 0);
+// Pieejamo daudzumu ņem no datubāzes (products.count)
+        $availableCount = $product->count;
         $orderId = session('orderId');
 // Ja pasūtījums vēl nav izveidots, izveido jauno un saglabā to ID sesijā
         if (is_null($orderId)) {

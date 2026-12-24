@@ -1,10 +1,10 @@
 {{-- Kopīgs skats visām lapām: galvene un kājiene --}}
 <!DOCTYPE html>
-<html lang="lv">
+<html lang="{{ app()->getLocale() }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kosmetiskā laboratorija: @yield('title')</title>
+  <title>{{ __('Kosmētiskā laboratorija') }}: @yield('title')</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -157,7 +157,7 @@
 <footer class="bg-dark text-white py-4 mt-5">
   <div class="container d-flex justify-content-between align-items-center flex-wrap" style="font-size: 0.85rem;">
       <div class="text-center mx-auto">
-          <p class="mb-1" style="color: #e83e8c; font-size: 1.1rem; font-weight: bold;">Kosmētiskā laboratorija</p>
+          <p class="mb-1" style="color: #e83e8c; font-size: 1.1rem; font-weight: bold;">{{ __('Kosmētiskā laboratorija') }}</p>
           <p class="mb-1">Rīga, Lāčplēša iela 101, LV-1103</p>
           <p class="mb-1">{{ __('Tālrunis:')}} <a href="tel:+37128988975" class="text-white text-decoration-none">+371 28988975</a></p>
           <p class="mb-0">{{ __('E-pasts:')}} <a href="mailto:kosmetika@gmail.com" class="text-white text-decoration-none">kosmetika@gmail.com</a></p>

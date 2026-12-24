@@ -20,7 +20,7 @@
     <img 
       src="{{ Storage::url($product->image) }}" 
       class="card-img-top" 
-      alt="{{ $product->name }}"
+      alt="{{ __($product->name) }}"
       style="object-fit: cover; height: 200px;"
     >
     <div class="card-body text-center">
@@ -31,7 +31,6 @@
 
       <form action="{{ route('basket-add', ['id' => $product->id]) }}" method="POST" class="d-inline">
         @csrf
-        <input type="hidden" name="available_count" value="{{ $product->count }}">
 {{-- Ja produkts ir pieejams, tag poga "Grozā" ir attēlota, ja nav pieejams, tad uzraksts "Nav pieejams" --}}  
         @if($product->isAvailable())
             <button type="submit" class="btn btn-outline-success btn-sm me-1">{{ __('Grozā')}}</button>

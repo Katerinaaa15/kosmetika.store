@@ -25,7 +25,7 @@ class Category extends Model
     {
         return static::all()->first(fn (self $category) => $category->slug === $slug);
     }
-// Piegādā kategorijas "route key" atribūtu, kas tiek izmantots, lai ģenerētu URL draudzīgu identifikatoru, piemēram, /categories/beauty-products
+// URL izmanto kodu (administratora skatos)
     public function getRouteKeyName(): string
     {
         return 'code';

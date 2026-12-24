@@ -43,7 +43,7 @@ class Product extends Model
     {
         return Str::slug((string) $this->name);
     }
-
+//  URL izmanto kodu (administratora skatos)
     public function getRouteKeyName(): string // Piegādā produkta "route key" atribūtu, kas tiek izmantots, lai ģenerētu URL draudzīgu identifikatoru, piemēram, /products/beauty-cream
     {
         return 'code';

@@ -4,17 +4,17 @@ esoša kategorija vai izveidota jauna.Tiek izmantoti CSRF aizsardzības marķier
 @extends('layouts.app')
 
 @isset($category)
-    @section('title', 'Rediģēt kategoriju ' . $category->name)
+    @section('title', __('Rediģēt kategoriju') . ' ' . $category->name)
 @else
-    @section('title', 'Izveidot kategoriju')
+    @section('title', __('Pievienot kategoriju'))
 @endisset
 
 @section('content')
 <div class="container mt-5">
     @isset($category)
-    <h1 class="mb-4">Rediģēt kategoriju <b> {{$category->name}}</b></h1>
+    <h1 class="mb-4">{{ __('Rediģēt kategoriju') }} <b> {{$category->name}}</b></h1>
 @else
-<h1 class="mb-4">Pievienot kategoriju</h1>
+<h1 class="mb-4">{{ __('Pievienot kategoriju') }}</h1>
 @endisset
     
 <form method="POST" 
@@ -31,7 +31,7 @@ enctype="multipart/form-data"
         @endisset
     @csrf {{-- CSRF aizsardzības marķieris, kas nodrošina, ka pieprasījums nāk no uzticama avota --}}
         <div class="mb-3 row">
-            <label for="code" class="col-sm-2 col-form-label">Kods:</label>
+            <label for="code" class="col-sm-2 col-form-label">{{ __('Kods:') }}</label>
             <div class="col-sm-10">
                 @error('code')
                     <div class="alert alert-danger">{{ $message }}</div>
@@ -42,7 +42,7 @@ enctype="multipart/form-data"
         </div>
 
         <div class="mb-3 row">
-            <label for="name" class="col-sm-2 col-form-label">Nosaukums:</label>
+            <label for="name" class="col-sm-2 col-form-label">{{ __('Nosaukums:') }}</label>
             <div class="col-sm-10">
                 @error('name')
                     <div class="alert alert-danger">{{ $message }}</div>
@@ -53,7 +53,7 @@ enctype="multipart/form-data"
         </div>
 
         <div class="mb-3">
-            <label for="description" class="form-label">Apraksts:</label>
+            <label for="description" class="form-label">{{ __('Apraksts:') }}</label>
             @error('description')
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
@@ -61,14 +61,14 @@ enctype="multipart/form-data"
         </div>
 
         <div class="mb-4 row align-items-center">
-            <label for="parent" class="col-sm-2 col-form-label">Attēls:</label>
+            <label for="parent" class="col-sm-2 col-form-label">{{ __('Attēls:') }}</label>
             <div class="col-sm-10">
                 <label class="btn btn-default btn-file">
-                Pievienot<input type="file" style="display:none;" name="image" id="image">
+                {{ __('Pievienot') }}<input type="file" style="display:none;" name="image" id="image">
             </label>
             </div>
         </div>
-        <button type="submit" class="btn btn-success">Saglabāt</button>
+        <button type="submit" class="btn btn-success">{{ __('Saglabāt') }}</button>
     </form>
 </div>
 @endsection

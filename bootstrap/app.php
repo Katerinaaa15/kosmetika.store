@@ -16,7 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-// 'web' grupa jau satur StartSession un ShareErrorsFromSession
+// 'web' grupa (visās web lapās) jau satur StartSession un ShareErrorsFromSession
 // Otrreizējs StartSession izdzēš flash datus (validācijas kļūdas, paziņojumus)
         $middleware->web(append: [
             SetLocale::class,

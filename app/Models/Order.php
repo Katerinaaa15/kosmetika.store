@@ -2,6 +2,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 // Pasūtījuma modelis, kas pārstāv pasūtījumus datu bāzē
 class Order extends Model
 {
@@ -20,9 +21,18 @@ class Order extends Model
     {
         return $this->belongsToMany(Product::class)->withPivot(columns:'count')->withTimestamps();
     }
+// Pasūtījuma rindas ar produkta nosaukumu un cenu, kāda tā bija pasūtīšanas brīdī
+    public function items()
+    {
+        return $this->hasMany(OrderItem::class);
+    }
 // Aprēķina pasūtījuma kopējo cenu, summējot katra produkta cenu, reizinātu ar tā daudzumu, un pievienojot 2 (piegādes maksa)
     public function getFullPrice()
 {
+    // Veiktam pasūtījumam summu rēķina no saglabātajām cenām, lai produkta cenas maiņa to neietekmētu
+    if ($this->status == 1) {
+        return $this->items->sum(fn (OrderItem $item) => $item->getTotal()) + 2;
+    }
     $sum = 0;
     foreach ($this->products as $product) {
         $sum += $product->getPriceForCount();
@@ -41,7 +51,16 @@ class Order extends Model
             $this->parcel_locker_city = $parcel_locker_city; // Paņem datus no BasketController, kas validēti un nosūtīti uz šo metodi
             $this->parcel_locker_name = $parcel_locker_name;
             $this->status = 1; // Atzīmē pasūtījumu kā veikto
-            $this->save();
+            // Vienā transakcijā saglabā pasūtījumu un katras preces nosaukuma un cenas kopiju
+            DB::transaction(function () {
+                $this->save();
+                foreach ($this->products as $product) {
+                    $this->products()->updateExistingPivot($product->id, [
+                        'product_name' => $product->name,
+                        'product_price' => $product->price,
+                    ]);
+                }
+            });
             session()->forget(keys:'orderId'); // Atbrīvo sesijas mainīgo orderId, lai lietotājs varētu veikt jaunu pasūtījumu
             return true;
         } else {

@@ -9,20 +9,27 @@ class OrderController extends Controller
 {
 // Atgriež pasūtījumu sarakstu, kur pasūtījuma status ir 1 (veikts)
 //Ja lietotājs ir administrators, viņš redz visus pasūtījumus, citādi tikai savus pasūtījumus
-    public function index()
+//Administrators var kārtot pēc datuma vai pircēja vārda (parametrs ?sort=)
+    public function index(Request $request)
     {
-        if (Auth::user()->isAdmin()) {
-            $orders = Order::where('status', 1)
-                           ->orderBy('created_at', 'desc')
-                           ->paginate(10);
-        } else {
-            $orders = Auth::user()
-                          ->orders()
-                          ->where('status', 1)
-                          ->orderBy('created_at', 'desc')
-                          ->paginate(10);
-        }
-        return view('auth.orders.index', compact('orders'));
+        $isAdmin = Auth::user()->isAdmin();
+        $sort = $isAdmin ? $request->query('sort') : null;
+
+// Atļautās vērtības, viss pārējais nozīmē "jaunākie vispirms"
+        [$column, $direction] = match ($sort) {
+            'oldest'    => ['created_at', 'asc'],
+            'name_asc'  => ['name', 'asc'],
+            'name_desc' => ['name', 'desc'],
+            default     => ['created_at', 'desc'],
+        };
+        $query = $isAdmin ? Order::query() : Auth::user()->orders();
+        $orders = $query->where('status', 1)
+                        ->orderBy($column, $direction)
+                        ->orderBy('id', 'desc') // stabila secība starp lapām, ja vērtības sakrīt
+                        ->paginate(10)
+                        ->withQueryString(); // kārtošana saglabājas, pārejot starp lapām
+
+        return view('auth.orders.index', compact('orders', 'sort'));
     }
 // Parāda pasūtījuma detaļu skatu
     public function show(Order $order)

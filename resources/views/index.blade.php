@@ -1,5 +1,5 @@
 @extends('master')
-@section('title', 'Galvenā')
+@section('title', __('Galvenā'))
 @section('content')
 {{-- Sākumlapas skats --}}
 <form method="get" action="{{ route('index') }}"

@@ -12,16 +12,16 @@
             {{ session('error') }} 
         </div> 
     @endif
-    <h2>Produkti</h2>
+    <h2>{{ __('Produkti') }}</h2>
     <table class="table table-striped">
         <thead>
             <tr>
-                <th>Nr.</th>
-                <th>Kods</th>
-                <th>Nosaukums</th>
-                <th>Cena</th>
-                <th>Daudzums</th>
-                <th>Darbība</th>
+                <th>{{ __('Nr.') }}</th>
+                <th>{{ __('Kods') }}</th>
+                <th>{{ __('Nosaukums') }}</th>
+                <th>{{ __('Cena') }}</th>
+                <th>{{ __('Daudzums') }}</th>
+                <th>{{ __('Darbība') }}</th>
             </tr>
         </thead>
         <tbody>
@@ -33,12 +33,12 @@
                 <td>{{ $product->price }} €</td>
                 <td>{{ $product->count }} </td>
                 <td>
-                    <a href="{{ route('admin.products.show', $product) }}" class="btn btn-success btn-sm me-2">Atvērt</a>
-                    <a href="{{ route('admin.products.edit', $product) }}" class="btn btn-warning btn-sm me-2">Rediģēt</a>
+                    <a href="{{ route('admin.products.show', $product) }}" class="btn btn-success btn-sm me-2">{{ __('Atvērt') }}</a>
+                    <a href="{{ route('admin.products.edit', $product) }}" class="btn btn-warning btn-sm me-2">{{ __('Rediģēt') }}</a>
                     <form action="{{ route('admin.products.destroy', $product) }}" method="POST" class="d-inline-block">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" class="btn btn-danger btn-sm">Noņemt</button>
+                        <button type="submit" class="btn btn-danger btn-sm">{{ __('Noņemt') }}</button>
                     </form>
                 </td>
             </tr>
@@ -46,6 +46,6 @@
         </tbody>
     </table>
     {{ $products->links() }}
-    <a class="btn btn-success" href="{{ route('admin.products.create') }}">Pievienot produktu</a>
+    <a class="btn btn-success" href="{{ route('admin.products.create') }}">{{ __('Pievienot produktu') }}</a>
 </div>
 @endsection

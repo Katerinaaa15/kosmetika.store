@@ -3,6 +3,7 @@ namespace Tests\Unit\Http\Requests;
 use App\Http\Requests\ProductRequest;
 use App\Models\Category;
 use App\Models\Product;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Validator;
 use Tests\TestCase;
 /**
@@ -10,6 +11,9 @@ use Tests\TestCase;
  */
 class ProductRequestTest extends TestCase
 {
+    // Katra testa ieraksti tiek atcelti, lai tie neietekmētu citus testus
+    use RefreshDatabase;
+
     // Pieprasījums ir atļauts (piekļuvi ierobežo starpprogrammatūra, nevis šī klase)
     public function test_request_is_authorized(): void
     {

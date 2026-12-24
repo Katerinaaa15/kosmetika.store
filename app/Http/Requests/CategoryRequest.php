@@ -39,4 +39,11 @@ class CategoryRequest extends FormRequest
             'unique' => 'Lauks :attribute jau eksistē, lūdzu izvēlieties citu.',
         ];
     }
+// Sniedz pielāgotus lauku nosaukumus, kas tiek izmantoti validācijas paziņojumos
+    public function attributes()
+{
+        return [
+            'name' => 'nosaukums',
+    ];
+}
 }
