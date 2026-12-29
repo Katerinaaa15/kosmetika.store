@@ -73,33 +73,4 @@ class ParcelLockerController extends Controller
             'count' => count($lockers),
         ]);
     }
-    /**
-     * POST /api/parcel-lockers/validate
-     * Pārbauda, vai pakomāts eksistē izvēlētajā pilsētā
-     */
-    public function validateLocker(Request $request): JsonResponse
-    {
-        $validated = $request->validate([
-            'city' => 'required|string|max:255',
-            'locker_name' => 'required|string|max:255',
-        ]);
-// Mēģina pārbaudīt, vai pakomāts eksistē izvēlētajā pilsētā, izmantojot Omniva pakomātu servisu
-        try {
-            $isValid = $this->service->isValidLocker($validated['city'], $validated['locker_name']);
-        } catch (\Throwable $e) {
-            Log::error('Error validating parcel locker: ' . $e->getMessage());
-            return response()->json([
-                'success' => false,
-                'message' => 'Validācijas kļūda.',
-            ], 503);
-        }
-// Atgriež JSON atbildi ar validācijas rezultātu un atbilstošu paziņojumu
-        return response()->json([
-            'success' => true,
-            'valid' => $isValid,
-            'message' => $isValid
-                ? 'Pakomāts ir derīgs.'
-                : 'Pakomāts nav pieejams šajā pilsētā.',
-        ]);
-    }
 }

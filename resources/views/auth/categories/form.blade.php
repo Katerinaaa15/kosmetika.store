@@ -63,6 +63,9 @@ enctype="multipart/form-data"
         <div class="mb-4 row align-items-center">
             <label for="parent" class="col-sm-2 col-form-label">{{ __('Attēls:') }}</label>
             <div class="col-sm-10">
+                @error('image')
+                    <div class="alert alert-danger">{{ $message }}</div>
+                @enderror
                 <label class="btn btn-default btn-file">
                 {{ __('Pievienot') }}<input type="file" style="display:none;" name="image" id="image">
             </label>

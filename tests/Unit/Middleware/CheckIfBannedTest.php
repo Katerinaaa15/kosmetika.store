@@ -16,9 +16,7 @@ class CheckIfBannedTest extends TestCase
     public function test_guest_can_continue_to_next_middleware(): void
     {
         $request = Request::create('/test', 'GET');
-
         $middleware = new CheckIfBanned();
-
         $next = function (Request $request) {
             return new Response('next');
         };

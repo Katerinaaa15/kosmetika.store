@@ -167,7 +167,7 @@ document.addEventListener('DOMContentLoaded', function () {
         statusText.textContent = message || '';
         statusText.classList.toggle('d-none', !message);
     }
-// Veic GET pieprasījumu uz API; neveiksmes gadījumā izmet kļūdu ar servera ziņojumu
+// Veic GET pieprasījumu uz API. neveiksmes gadījumā izmet kļūdu ar servera ziņojumu
     async function getJson(url) {
         const response = await fetch(url, { headers: { 'Accept': 'application/json' } });
         const data = await response.json().catch(function () { return {}; });

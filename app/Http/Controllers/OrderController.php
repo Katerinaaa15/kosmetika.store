@@ -27,7 +27,7 @@ class OrderController extends Controller
                         ->orderBy($column, $direction)
                         ->orderBy('id', 'desc') // stabila secība starp lapām, ja vērtības sakrīt
                         ->paginate(10)
-                        ->withQueryString(); // kārtošana saglabājas, pārejot starp lapām
+                        ->withQueryString(); // iekļauj vaicājumu URL, kārtošana saglabājas, pārejot starp lapām
 
         return view('auth.orders.index', compact('orders', 'sort'));
     }

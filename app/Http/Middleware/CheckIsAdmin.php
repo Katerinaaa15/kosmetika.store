@@ -22,7 +22,7 @@ class CheckIsAdmin
         session()->flash('warning', 'Jums nav administratora tiesības!');
         return redirect()->route('index');
     }
-// Ja lietotājs ir administrators, turpina uz nākamo starpprogrammatūru
+// Ja lietotājs ir administrators, turpina uz nākamo pieprasījumu
     return $next($request);
 }
 
