@@ -15,7 +15,6 @@ class OrderConfirmedTest extends TestCase
         $mail = new OrderConfirmed($order);
         $this->assertSame($order, $mail->order);
     }
-
     // E-pastam ir pareiza tēma, skats (emails.order_confirmed) un nav pielikumu
     public function test_mailable_has_correct_subject_and_view(): void
     {
@@ -26,12 +25,10 @@ class OrderConfirmedTest extends TestCase
             'Pasūtījuma apstiprinājums',
             $builtMail->subject
         );
-
         $this->assertSame(
             'emails.order_confirmed',
             $builtMail->view
         );
-
         $this->assertSame([], $mail->attachments());
     }
 }

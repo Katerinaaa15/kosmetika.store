@@ -1,6 +1,5 @@
 <?php
 namespace App\Http\Controllers\Admin;
-
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CategoryRequest;
 use App\Models\Category;
@@ -25,10 +24,10 @@ class CategoryController extends Controller
 // Saglabā jauno kategoriju datubāzē
     public function store(CategoryRequest $request)
     {
-        $params=$request->all();
+        $params=$request->validated();
 // Attēla lauku apstrādājam atsevišķi, lai datubāzē nonāktu faila ceļš, nevis augšupielādētais fails
         unset($params['image']);
-        if ($request->has('image')){
+        if ($request->hasFile('image')){
             $path=$request->file('image')->store('categories','public');
             $params['image']=$path;
         }
@@ -48,10 +47,10 @@ class CategoryController extends Controller
 // Saglabā izmaiņas kategorijā datubāzē
     public function update(CategoryRequest $request, Category $category)
     {
-        $params=$request->all();
+        $params=$request->validated();
 // Ja augšupielādēts jauns attēls, vecais tiek dzēsts no diska, lai neuzkrātos nevajadzīgi faili
         unset($params['image']);
-        if($request->has('image')){
+        if($request->hasFile('image')){
             Storage::disk('public')->delete($category->image);
             $path=$request->file('image')->store('categories','public');
             $params['image']=$path;
@@ -62,7 +61,7 @@ class CategoryController extends Controller
 // Kategorijas dzēšanas kļūdu (piem., saistīto ierakstu dēļ) apstrāde, parādot lietotājam paziņojumu
     public function destroy(Category $category)
     {
-        // Kategoriju ar produktiem dzēst nedrīkst, citādi produkti paliek bez kategorijas
+// Kategoriju ar produktiem dzēst nedrīkst, citādi produkti paliek bez kategorijas
     if ($category->products()->exists()) {
         return redirect()
             ->route('admin.categories.index')

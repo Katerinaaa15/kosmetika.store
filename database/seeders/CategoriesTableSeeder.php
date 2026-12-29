@@ -13,12 +13,15 @@ class CategoriesTableSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table('categories')->truncate();
-        DB::table('categories')->insert([
+// Ierakstus atjaunina vai izveido pēc koda
+        $categories = [
             ['name'=>'Aktīvās izējvielas', 'code'=>'aktivi', 'description'=>'Aktīvas sastavdaļas kosmētikas izgatavošanai.', 'image'=>'categories/virsmas_vielas.jpg'],
             ['name'=>'Eļļas', 'code'=>'ellas', 'description'=>'Mikstina un baro ādu.', 'image'=>'categories/oils.jpg'],
             ['name'=>'Emulgatori', 'code'=>'emulgatori', 'description'=>'Palīdz sajaukt ūdeni un eļļas, veidojot vienotu kosmētisko emulsiju.','image'=>'categories/emulgatori.jpg'],
             ['name'=>'Virsmas aktīvās vielas', 'code'=>'vav', 'description'=>'Tīrīšanas līdzekļu sastāvdaļas, kas palīdz noņemt netīrumus un taukus.', 'image'=>'categories/aktivas_izejas.jpg'],
-        ]);
+        ];
+        foreach ($categories as $category) {
+            DB::table('categories')->updateOrInsert(['code' => $category['code']], $category);
+        }
     }
 }

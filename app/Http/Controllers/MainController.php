@@ -6,6 +6,7 @@ use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 // Kontrolieris, kas apstrādā galveno lapu, kategoriju un produktu skatus
 class MainController extends Controller
 {
@@ -15,7 +16,10 @@ class MainController extends Controller
 // Validē filtrēšanas parametrus, lai nodrošinātu, ka tie ir skaitļi un cenu diapazons ir loģisks
     $validator = Validator::make($request->all(), [
         'price_from' => 'nullable|numeric|min:0',
-        'price_to'   => 'nullable|numeric|min:0|gte:price_from',
+// gte tiek piemērots tikai tad, ja "Cena no" ir aizpildīts
+        'price_to'   => [ 'nullable', 'numeric', 'min:0',
+            Rule::when($request->filled('price_from'), 'gte:price_from'),
+        ],
         'hit'        => 'nullable',
         'new'        => 'nullable',
         'recommend'  => 'nullable',

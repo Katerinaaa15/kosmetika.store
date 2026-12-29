@@ -18,10 +18,8 @@ class CategoryRequestTest extends TestCase
     public function test_request_is_authorized(): void
     {
         $request = new CategoryRequest();
-
         $this->assertTrue($request->authorize());
     }
-
     // Derīgi kategorijas dati iziet validāciju
     public function test_valid_category_data_passes_validation(): void
     {
@@ -35,11 +33,9 @@ class CategoryRequestTest extends TestCase
             ->once()
             ->with('admin.categories.store')
             ->andReturn(true);
-
         $request->setRouteResolver(function () use ($route) {
             return $route;
         });
-
         $validator = Validator::make(
             [
                 'code' => 'new-category',
@@ -48,7 +44,6 @@ class CategoryRequestTest extends TestCase
             ],
             $request->rules()
         );
-
         $this->assertFalse($validator->fails());
     }
 
@@ -60,22 +55,18 @@ class CategoryRequestTest extends TestCase
             'name' => 'Existing Category',
             'description' => 'Existing category description',
         ]);
-
         $request = CategoryRequest::create(
             '/admin/categories',
             'POST'
         );
-
         $route = Mockery::mock();
         $route->shouldReceive('named')
             ->once()
             ->with('admin.categories.store')
             ->andReturn(true);
-
         $request->setRouteResolver(function () use ($route) {
             return $route;
         });
-
         $validator = Validator::make(
             [
                 'code' => 'existing-category',
@@ -84,7 +75,6 @@ class CategoryRequestTest extends TestCase
             ],
             $request->rules()
         );
-
         $this->assertTrue($validator->fails());
         $this->assertArrayHasKey(
             'code',

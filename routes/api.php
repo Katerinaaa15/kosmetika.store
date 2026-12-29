@@ -7,6 +7,4 @@ Route::prefix('parcel-lockers')->as('api.parcel-lockers.')->group(function () {
     Route::get('cities', [ParcelLockerController::class, 'cities'])->name('cities');
 // Izvēlētās pilsētas pakomāti (pilsēta tiek nodota kā parametrs ?city=)
     Route::get('/', [ParcelLockerController::class, 'lockers'])->name('index');
-// Pārbauda, vai pakomāts pieder norādītajai pilsētai
-    Route::post('validate', [ParcelLockerController::class, 'validateLocker'])->name('validate');
 });

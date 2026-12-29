@@ -108,19 +108,4 @@ class ParcelLockerControllerTest extends TestCase
             ->assertNotFound()
             ->assertJson(['success' => false]);
     }
-
-    // Pārbauda, vai pakomāts pieder izvēlētajai pilsētai: pareiza pilsēta (true), cita pilsēta (false)
-    public function test_validate_checks_locker_belongs_to_city(): void
-    {
-        $this->fakeOmniva();
-        $this->postJson(route('api.parcel-lockers.validate'), [
-            'city' => 'Ogre',
-            'locker_name' => 'Ogres Rimi pakomāts',
-        ])->assertOk()->assertJson(['valid' => true]);
-
-        $this->postJson(route('api.parcel-lockers.validate'), [
-            'city' => 'Rīga',
-            'locker_name' => 'Ogres Rimi pakomāts',
-        ])->assertOk()->assertJson(['valid' => false]);
-    }
 }

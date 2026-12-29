@@ -28,7 +28,6 @@ class LogIpMiddlewareTest extends TestCase
                     'user_id' => null,
                 ]
             );
-
         $request = Request::create(
             'http://localhost/test',
             'GET',
@@ -39,25 +38,19 @@ class LogIpMiddlewareTest extends TestCase
                 'REMOTE_ADDR' => '127.0.0.1',
             ]
         );
-
         $middleware = new LogIpMiddleware();
-
         $next = function (Request $request) {
             return new Response('next');
         };
-
         $response = $middleware->handle($request, $next);
         $this->assertSame('next', $response->getContent());
         $this->assertSame(200, $response->getStatusCode());
     }
-
     // Pieslēgta lietotāja apmeklējums tiek reģistrēts ar viņa user_id
     public function test_authenticated_user_visit_is_logged_with_user_id(): void
     {
         $user = User::factory()->create();
-
         $this->actingAs($user);
-
         Log::shouldReceive('info')
             ->once()
             ->with(
@@ -69,7 +62,6 @@ class LogIpMiddlewareTest extends TestCase
                     'user_id' => $user->id,
                 ]
             );
-
         $request = Request::create(
             'http://localhost/test',
             'POST',
@@ -80,15 +72,11 @@ class LogIpMiddlewareTest extends TestCase
                 'REMOTE_ADDR' => '127.0.0.1',
             ]
         );
-
         $middleware = new LogIpMiddleware();
-
         $next = function (Request $request) {
             return new Response('next');
         };
-
         $response = $middleware->handle($request, $next);
-
         $this->assertSame('next', $response->getContent());
         $this->assertSame(200, $response->getStatusCode());
     }

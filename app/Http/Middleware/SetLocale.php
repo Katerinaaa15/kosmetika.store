@@ -1,6 +1,5 @@
 <?php
 namespace App\Http\Middleware;
-
 use Closure;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Session;
@@ -12,7 +11,7 @@ class SetLocale
 // Iegūst valodu no sesijas vai izmanto noklusējuma valodu
         $locale = Session::get('locale', config('app.locale'));
         App::setLocale($locale);
-// Turpina uz nākamo starpprogrammatūru vai kontrolieri
+// Turpina uz nākamo pieprasījumu
         return $next($request);
     }
 }

@@ -22,7 +22,7 @@ class LogIpMiddleware
             'method' => $request->method(),
             'user_id' => Auth::check() ? Auth::id() : null,
         ]);
-// Turpina uz nākamo starpprogrammatūru vai kontrolieri
+// Turpina uz nākamo pieprasījumu
         return $next($request);
     }
 }

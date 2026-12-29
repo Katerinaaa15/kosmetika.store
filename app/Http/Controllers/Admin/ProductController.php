@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Storage;
  */
 class ProductController extends Controller
 {
-// Preču saraksts ar lapošanu; kategorija tiek ielādēta uzreiz, lai izvairītos no liekiem vaicājumiem
+// Preču saraksts ar lapošanu. Kategorija tiek ielādēta uzreiz, lai izvairītos no liekiem vaicājumiem
     public function index()
 {
     $products = Product::with('category')->paginate(10); 

@@ -23,6 +23,7 @@ class CategoryRequest extends FormRequest
         'code' => 'required|min:3|max:255',
         'name' => 'required|min:3|max:255',
         'description' => 'required|min:5',
+        'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
     ];
 // Ja pieprasījums ir saistīts ar kategorijas izveidi, pievieno unikāla koda validāciju
     if ($this->route()->named('admin.categories.store')) {
@@ -37,6 +38,9 @@ class CategoryRequest extends FormRequest
             'min' => 'Laukam :attribute ir jāsatūr vismaz :min rakstzīmes.',
             'max' => 'Laukam :attribute ir jāsatūr ne vairāk kā :max rakstzīmes.',
             'unique' => 'Lauks :attribute jau eksistē, lūdzu izvēlieties citu.',
+            'image' => 'Laukā :attribute jābūt attēlam.',
+            'mimes' => 'Laukā :attribute atļauti tikai šādi failu tipi: :values.',
+            'image.max' => 'Laukā :attribute fails nedrīkst būt lielāks par :max KB.',
         ];
     }
 // Sniedz pielāgotus lauku nosaukumus, kas tiek izmantoti validācijas paziņojumos
@@ -44,6 +48,7 @@ class CategoryRequest extends FormRequest
 {
         return [
             'name' => 'nosaukums',
+            'image' => 'attēls',
     ];
 }
 }

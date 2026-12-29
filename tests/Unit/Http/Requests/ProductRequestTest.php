@@ -18,7 +18,6 @@ class ProductRequestTest extends TestCase
     public function test_request_is_authorized(): void
     {
         $request = new ProductRequest();
-
         $this->assertTrue($request->authorize());
     }
 
@@ -30,18 +29,14 @@ class ProductRequestTest extends TestCase
             'name' => 'Face Care',
             'description' => 'Face care products',
         ]);
-
         $request = ProductRequest::create(
             '/admin/products',
             'POST'
         );
-
         $route = app('router')->getRoutes()->getByName('admin.products.store');
-
         $request->setRouteResolver(function () use ($route) {
             return $route;
         });
-
         $validator = Validator::make(
             [
                 'code' => 'product-001',
@@ -56,15 +51,12 @@ class ProductRequestTest extends TestCase
             ],
             $request->rules()
         );
-
         $this->assertFalse($validator->fails());
     }
-
     // Nederīgi dati: īss kods un nosaukums, negatīva cena un daudzums, neesoša kategorija
     public function test_invalid_product_data_fails_validation(): void
     {
         $request = new ProductRequest();
-
         $validator = Validator::make(
             [
                 'code' => 'ab',
@@ -76,18 +68,14 @@ class ProductRequestTest extends TestCase
             ],
             $request->rules()
         );
-
         $this->assertTrue($validator->fails());
-
         $errors = $validator->errors()->toArray();
-
         $this->assertArrayHasKey('code', $errors);
         $this->assertArrayHasKey('name', $errors);
         $this->assertArrayHasKey('price', $errors);
         $this->assertArrayHasKey('category_id', $errors);
         $this->assertArrayHasKey('count', $errors);
     }
-
     // Izveidojot preci, kods nedrīkst atkārtoties (unikālums)
     public function test_duplicate_product_code_fails_on_store(): void
     {
@@ -96,7 +84,6 @@ class ProductRequestTest extends TestCase
             'name' => 'Face Care',
             'description' => 'Face care products',
         ]);
-
         Product::create([
             'code' => 'existing-product',
             'name' => 'Existing Product',
@@ -105,18 +92,14 @@ class ProductRequestTest extends TestCase
             'category_id' => $category->id,
             'count' => 5,
         ]);
-
         $request = ProductRequest::create(
             '/admin/products',
             'POST'
         );
-
         $route = app('router')->getRoutes()->getByName('admin.products.store');
-
         $request->setRouteResolver(function () use ($route) {
             return $route;
         });
-
         $validator = Validator::make(
             [
                 'code' => 'existing-product',
@@ -128,7 +111,6 @@ class ProductRequestTest extends TestCase
             ],
             $request->rules()
         );
-
         $this->assertTrue($validator->fails());
         $this->assertArrayHasKey(
             'code',

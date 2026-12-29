@@ -16,7 +16,7 @@ class CheckIfBanned
                 'email' => 'Jūsu konts ir bloķēts.',
             ]);
         }
-// Ja lietotājs nav bloķēts, turpina uz nākamo starpprogrammatūru
+// Ja lietotājs nav bloķēts, turpina uz nākamo pieprasījumu
         return $next($request);
     }
 }

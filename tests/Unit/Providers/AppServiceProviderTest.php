@@ -22,31 +22,24 @@ class AppServiceProviderTest extends TestCase
             'name' => 'Z Category',
             'description' => 'Category description',
         ]);
-
         Category::create([
             'code' => 'a-category',
             'name' => 'A Category',
             'description' => 'Category description',
         ]);
-
         (new AppServiceProvider($this->app))->boot();
-
         $shared = View::getShared();
-
         $this->assertArrayHasKey('categories', $shared);
         $this->assertCount(2, $shared['categories']);
-
         $this->assertSame(
             'A Category',
             $shared['categories']->first()->name
         );
-
         $this->assertSame(
             'Z Category',
             $shared['categories']->last()->name
         );
     }
-
     // Direktīva @admin administratoram atgriež true
     public function test_admin_blade_directive_returns_true_for_admin(): void
     {
@@ -55,17 +48,13 @@ class AppServiceProviderTest extends TestCase
             'email' => 'admin@test.com',
             'password' => 'password',
         ]);
-
         $user->is_admin = 1;
         $user->save();
-
         $this->actingAs($user);
-
         $this->assertTrue(
             Blade::check('admin')
         );
     }
-
     // Direktīva @admin parastam lietotājam atgriež false
     public function test_admin_blade_directive_returns_false_for_non_admin(): void
     {
@@ -74,12 +63,9 @@ class AppServiceProviderTest extends TestCase
             'email' => 'user@test.com',
             'password' => 'password',
         ]);
-
         $user->is_admin = 0;
         $user->save();
-
         $this->actingAs($user);
-
         $this->assertFalse(
             Blade::check('admin')
         );
